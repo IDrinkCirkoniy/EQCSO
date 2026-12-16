@@ -1,0 +1,58 @@
+<Window x:Class="Listok.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="Новый документ — Листок" Width="920" Height="680" MinWidth="540" MinHeight="360" WindowStartupLocation="CenterScreen" Closing="OnClosing" Background="#EBEFED">
+ <Window.CommandBindings>
+  <CommandBinding Command="New" Executed="NewFile"/>
+  <CommandBinding Command="Open" Executed="OpenFile"/>
+  <CommandBinding Command="Save" Executed="SaveFile"/>
+  <CommandBinding Command="SaveAs" Executed="SaveAsFile"/>
+ </Window.CommandBindings>
+ <Window.InputBindings>
+  <KeyBinding Key="S" Modifiers="Control+Shift" Command="SaveAs"/>
+ </Window.InputBindings>
+ <DockPanel>
+  <Menu DockPanel.Dock="Top" Background="#F8FAF9" Padding="8,4">
+   <MenuItem Header="_Файл">
+    <MenuItem Header="_Создать" Command="New"/>
+    <MenuItem Header="_Открыть…" Command="Open"/>
+    <Separator/>
+    <MenuItem Header="_Сохранить" Command="Save"/>
+    <MenuItem Header="Сохранить _как…" Command="SaveAs" InputGestureText="Ctrl+Shift+S"/>
+    <Separator/><MenuItem Header="_Выход" Click="Exit"/>
+   </MenuItem>
+   <MenuItem Header="_Правка">
+    <MenuItem Header="Отменить" Command="Undo" CommandTarget="{Binding ElementName=Editor}"/>
+    <MenuItem Header="Повторить" Command="Redo" CommandTarget="{Binding ElementName=Editor}"/>
+    <Separator/>
+    <MenuItem Header="Вырезать" Command="Cut" CommandTarget="{Binding ElementName=Editor}"/>
+    <MenuItem Header="Копировать" Command="Copy" CommandTarget="{Binding ElementName=Editor}"/>
+    <MenuItem Header="Вставить" Command="Paste" CommandTarget="{Binding ElementName=Editor}"/>
+    <MenuItem Header="Выделить всё" Command="SelectAll" CommandTarget="{Binding ElementName=Editor}"/>
+   </MenuItem>
+  </Menu>
+  <ToolBarTray DockPanel.Dock="Top" IsLocked="True" Background="White">
+   <ToolBar Background="White" Padding="6,4">
+    <Button Content="Открыть" Command="Open" ToolTip="Открыть файл (Ctrl+O)"/>
+    <Button Content="Сохранить" Command="Save" ToolTip="Сохранить (Ctrl+S)"/>
+    <Separator/>
+    <ComboBox x:Name="SizeBox" Width="62" ToolTip="Размер шрифта (Pro)" SelectionChanged="ChangeSize"/>
+    <ToggleButton x:Name="Bold" Content="Ж" FontWeight="Bold" Command="EditingCommands.ToggleBold" CommandTarget="{Binding ElementName=Editor}" ToolTip="Полужирный (Pro)"/>
+    <ToggleButton x:Name="Italic" Content="К" FontStyle="Italic" Command="EditingCommands.ToggleItalic" CommandTarget="{Binding ElementName=Editor}" ToolTip="Курсив (Pro)"/>
+    <ToggleButton x:Name="Underline" Command="EditingCommands.ToggleUnderline" CommandTarget="{Binding ElementName=Editor}" ToolTip="Подчёркнутый (Pro)"><TextBlock TextDecorations="Underline">Ч</TextBlock></ToggleButton>
+    <Separator/>
+    <Button x:Name="AlignLeftBtn" Content="Слева" Command="EditingCommands.AlignLeft" CommandTarget="{Binding ElementName=Editor}" ToolTip="Выравнивание (Pro)"/>
+    <Button x:Name="AlignCenterBtn" Content="По центру" Command="EditingCommands.AlignCenter" CommandTarget="{Binding ElementName=Editor}" ToolTip="Выравнивание (Pro)"/>
+    <Button x:Name="AlignRightBtn" Content="Справа" Command="EditingCommands.AlignRight" CommandTarget="{Binding ElementName=Editor}" ToolTip="Выравнивание (Pro)"/>
+    <Separator/>
+    <Button x:Name="ActivateBtn" Content="Активировать Pro" Click="ActivatePro" FontWeight="SemiBold" Foreground="#204C40"/>
+   </ToolBar>
+  </ToolBarTray>
+  <StatusBar DockPanel.Dock="Bottom" Background="#204C40" Foreground="White" Padding="12,3">
+   <StatusBarItem><TextBlock x:Name="State"/></StatusBarItem><Separator/>
+   <StatusBarItem><TextBlock x:Name="Count"/></StatusBarItem><Separator/>
+   <StatusBarItem><TextBlock x:Name="LicenseState"/></StatusBarItem>
+  </StatusBar>
+  <Border Margin="18,14" Background="White" BorderBrush="#CBD6CF" BorderThickness="1">
+   <RichTextBox x:Name="Editor" BorderThickness="0" Padding="28,20" FontFamily="Segoe UI" FontSize="16" VerticalScrollBarVisibility="Auto" AcceptsTab="True" TextChanged="Changed" SelectionChanged="SelectionMoved"/>
+  </Border>
+ </DockPanel>
+</Window>
